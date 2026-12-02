@@ -147,6 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Contact Form Submission ---
     const scriptURL = 'https://script.google.com/macros/s/AKfycbz79q0XKquOh8andNbgbcABpzFg7-gf4kxXhcEsvfwygdTsnsNLDLRWkXYkuOB_imjp_A/exec';
+    const emailEndpoint = 'https://formsubmit.co/ajax/kipkiruikemoi165@gmail.com';
     const form = document.forms['submit-to-google-sheet'];
     const msg = document.getElementById('msg');
     const submitBtn = document.getElementById('submitBtn');
@@ -166,11 +167,39 @@ document.addEventListener('DOMContentLoaded', () => {
                 msg.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending your message...';
             }
 
+            const formData = new FormData(form);
+            const name = (formData.get('Name') || '').toString().trim();
+            const email = (formData.get('Email') || '').toString().trim();
+            const subject = (formData.get('Subject') || '').toString().trim();
+            const message = (formData.get('Message') || '').toString().trim();
+
             try {
-                const response = await fetch(scriptURL, {
+                // Keep Google Sheet logging in the background without blocking email delivery
+                fetch(scriptURL, {
                     method: 'POST',
-                    body: new FormData(form)
+                    body: formData
+                }).catch(() => {});
+
+                const response = await fetch(emailEndpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        _replyto: email,
+                        _subject: subject || `New Portfolio Message from ${name}`,
+                        _template: 'table',
+                        message
+                    })
                 });
+
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || result.success === 'false' || result.success === false) {
+                    throw new Error(result.message || 'Failed to send message');
+                }
 
                 if (msg) {
                     msg.className = 'status-msg status-success';
@@ -188,7 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.error('Error submitting form:', error);
                 if (msg) {
                     msg.className = 'status-msg status-error';
-                    msg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Oops! Something went wrong. Please email directly at <a href="mailto:aaronkipkirui015@gmail.com">aaronkipkirui015@gmail.com</a>';
+                    msg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Oops! Something went wrong. Please email directly at <a href="mailto:kipkiruikemoi165@gmail.com">kipkiruikemoi165@gmail.com</a>';
                 }
             } finally {
                 if (submitBtn) {
