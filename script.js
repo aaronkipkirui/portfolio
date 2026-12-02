@@ -146,9 +146,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // --- Contact Form Submission ---
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbz79q0XKquOh8andNbgbcABpzFg7-gf4kxXhcEsvfwygdTsnsNLDLRWkXYkuOB_imjp_A/exec';
     const emailEndpoint = 'https://formsubmit.co/ajax/kipkiruikemoi25@gmail.com';
-    const form = document.forms['submit-to-google-sheet'];
+    const form = document.getElementById('contactForm');
     const msg = document.getElementById('msg');
     const submitBtn = document.getElementById('submitBtn');
 
@@ -174,12 +173,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const message = (formData.get('Message') || '').toString().trim();
 
             try {
-                // Keep Google Sheet logging in the background without blocking email delivery
-                fetch(scriptURL, {
-                    method: 'POST',
-                    body: formData
-                }).catch(() => {});
-
                 const response = await fetch(emailEndpoint, {
                     method: 'POST',
                     headers: {
@@ -217,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.error('Error submitting form:', error);
                 if (msg) {
                     msg.className = 'status-msg status-error';
-                    msg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Oops! Something went wrong. Please email directly at <a href="mailto:aaronkipkirui015@gmail.com">aaronkipkirui015@gmail.com</a>';
+                    msg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Oops! Something went wrong. Please email directly at <a href="mailto:kipkiruikemoi25@gmail.com">kipkiruikemoi25@gmail.com</a>';
                 }
             } finally {
                 if (submitBtn) {
