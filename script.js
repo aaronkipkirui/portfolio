@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Contact Form Submission ---
     const scriptURL = 'https://script.google.com/macros/s/AKfycbz79q0XKquOh8andNbgbcABpzFg7-gf4kxXhcEsvfwygdTsnsNLDLRWkXYkuOB_imjp_A/exec';
-    const emailEndpoint = 'https://formsubmit.co/ajax/kipkiruikemoi165@gmail.com';
+    const emailEndpoint = 'https://formsubmit.co/ajax/kipkiruikemoi25@gmail.com';
     const form = document.forms['submit-to-google-sheet'];
     const msg = document.getElementById('msg');
     const submitBtn = document.getElementById('submitBtn');
@@ -217,7 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.error('Error submitting form:', error);
                 if (msg) {
                     msg.className = 'status-msg status-error';
-                    msg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Oops! Something went wrong. Please email directly at <a href="mailto:kipkiruikemoi165@gmail.com">kipkiruikemoi165@gmail.com</a>';
+                    msg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Oops! Something went wrong. Please email directly at <a href="mailto:aaronkipkirui015@gmail.com">aaronkipkirui015@gmail.com</a>';
                 }
             } finally {
                 if (submitBtn) {
